@@ -1002,6 +1002,21 @@ noscript {
   width: 80%;
 }
 
+/* SVG logos have no built-in padding, so size them down to match the PNGs */
+.tech-stack-box img.tech-stack-logo-svg {
+  width: 55%;
+}
+
+/* logos with dark ink ship a white-ink copy for the dark theme */
+.logo-light-only,
+.light-mode .logo-dark-only {
+  display: none;
+}
+
+.light-mode .logo-light-only {
+  display: inline;
+}
+
 .tech-stack-box:hover .tooltip {
   opacity: 1;
   transition-duration: 0.3s;

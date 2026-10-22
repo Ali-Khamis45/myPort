@@ -131,14 +131,6 @@ function scrolltoTopfunction() {
   window.scrollTo({ top: 0, behavior: prefersReducedMotion ? "auto" : "smooth" });
 }
 
-document.addEventListener(
-  "contextmenu",
-  function (e) {
-    if (e.target.nodeName === "IMG") e.preventDefault();
-  },
-  false,
-);
-
 // contact: no backend, so hand the message to the visitor's email app
 const contactForm = document.getElementById("contact-form");
 const contactError = document.getElementById("contact-form-error");
