@@ -47,19 +47,22 @@ Since this is a static website, you can run it without any complex installation:
 ```text
 ├── index.html        # Main entry point
 ├── style.css         # Core design system and responsive styles
-├── main.js          # Interactive features (toggles, scroll logic)
+├── main.js           # Interactive features (toggles, scroll logic, cursor)
 ├── src/
-│   ├── png/          # Logos and avatars
-│   ├── webp/         # Optimized project preview images
+│   ├── png/          # Logos, icons and avatars
+│   ├── webp/         # Optimized photos and project previews
 │   ├── svg/          # Icons and preloader
-│   ├── mp3/          # Background audio assets
-│   └── pdf/          # Resume/CV
+│   └── mp3/          # Background audio
 └── README.md         # Project documentation
 ```
 
+## 🚀 Deployment
+
+The site is deployed on [Vercel](https://alikhamiscv.vercel.app/) and redeploys automatically on every push to `main`.
+
 ## 📄 License
 
-This project is open-source and available under the MIT License.
+This project is open-source and available under the [MIT License](LICENSE).
 
 ---
 
