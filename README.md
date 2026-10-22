@@ -52,7 +52,8 @@ Since this is a static website, you can run it without any complex installation:
 │   ├── png/          # Logos, icons and avatars
 │   ├── webp/         # Optimized photos and project previews
 │   ├── svg/          # Icons and preloader
-│   └── mp3/          # Background audio
+│   ├── mp3/          # Background audio
+│   └── pdf/          # Resume / CV
 └── README.md         # Project documentation
 ```
 

@@ -90,7 +90,7 @@ function hidemenubyli() {
 }
 
 // active tab highlight + back to top button
-const navSections = ["home", "about", "skills", "projects"]
+const navSections = ["home", "about", "skills", "projects", "video-demo", "contact"]
   .map((id) => document.getElementById(id))
   .filter(Boolean);
 const navLi = document.querySelectorAll(".navbar .navbar-tabs .navbar-tabs-ul li");
@@ -138,6 +138,44 @@ document.addEventListener(
   },
   false,
 );
+
+// contact: no backend, so hand the message to the visitor's email app
+const contactForm = document.getElementById("contact-form");
+const contactError = document.getElementById("contact-form-error");
+const copyEmailBtn = document.getElementById("copy-email-btn");
+const contactEmail = copyEmailBtn.dataset.email;
+
+contactForm.addEventListener("submit", function (e) {
+  e.preventDefault();
+  const name = contactForm.elements.name.value.trim();
+  const subject = contactForm.elements.subject.value.trim();
+  const message = contactForm.elements.message.value.trim();
+  if (!name || !message) {
+    contactError.textContent = "Please add your name and a message.";
+    (name ? contactForm.elements.message : contactForm.elements.name).focus();
+    return;
+  }
+  contactError.textContent = "";
+  const mailSubject = subject || `Portfolio contact from ${name}`;
+  const body = `${message}\n\n- ${name}`;
+  window.location.href = `mailto:${contactEmail}?subject=${encodeURIComponent(mailSubject)}&body=${encodeURIComponent(body)}`;
+});
+
+copyEmailBtn.addEventListener("click", function () {
+  navigator.clipboard.writeText(contactEmail).then(
+    () => {
+      copyEmailBtn.textContent = "Copied!";
+      setTimeout(() => (copyEmailBtn.textContent = "Copy"), 2000);
+    },
+    () => {
+      // clipboard blocked: select the address so it can be copied manually
+      const range = document.createRange();
+      range.selectNodeContents(document.querySelector(".contact-email"));
+      window.getSelection().removeAllRanges();
+      window.getSelection().addRange(range);
+    },
+  );
+});
 
 // custom cursor
 const cursorInner = document.getElementById("cursor-inner");
