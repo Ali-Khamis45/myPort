@@ -10,23 +10,27 @@ This portfolio serves as a central hub for my professional work, featuring:
 
 - **Intelligent Systems**: Showcasing Machine Learning and Deep Learning projects.
 - **Full-Stack Development**: Highlighting scalable web and desktop applications.
-- **Creative Motion**: A dedicated section for motion graphics and video editing demos.
-- **Interactive Experience**: User-controlled dark/light modes and sound effects.
+- **Editorial Design**: A warm, type-led layout with a display serif, a golden accent and rounded panels.
+- **Scroll-driven scenes**: The page is choreographed by the scroll position, from the name flipping in over a turning network globe to arches that open onto each section.
 
 ## 🛠️ Tech Stack
 
-- **Core**: HTML5, CSS3 (Vanilla), JavaScript (ES6+).
-- **Animations**: [AOS (Animate On Scroll)](https://github.com/michalsnik/aos) & Custom CSS Keyframes.
-- **Design**: Premium glassmorphism effects, modern typography, and responsive grid/flexbox layouts.
-- **Assets**: Custom AI-generated avatars and project-specific high-fidelity mockups.
+- **Core**: HTML5, CSS3 (Vanilla), JavaScript (ES6+). No build step and no JavaScript dependencies.
+- **Type**: [Fraunces](https://fonts.google.com/specimen/Fraunces) (variable display serif), [Inter](https://fonts.google.com/specimen/Inter) and [Fira Code](https://fonts.google.com/specimen/Fira+Code), loaded from Google Fonts.
+- **Motion**: A small scroll engine in `main.js` maps stretches of the page to a progress of 0 to 1 and eases each scene toward it on every animation frame. Pinned scenes use `position: sticky`; the hero globe is drawn on a 2D canvas. All of it is switched off under `prefers-reduced-motion`, and the page reads in full without JavaScript.
 
 ## 🌟 Key Features
 
-- **Dynamic Design**: Clean, modern interface with smooth transitions and micro-animations.
-- **Project Showcase**: Detailed cards with project descriptions, tech icons, and direct GitHub/Live links.
-- **AI/ML Focus**: Specialized sections for Computer Vision, Deep Learning (e.g., Pneumonia Detection), and Predictive Models.
-- **Motion Graphics Demo**: Responsive video embedding for high-quality production work.
-- **Highly Responsive**: Optimized for every screen size, from mobile phones to large 4K displays.
+- **Intro**: An arch that opens into a full-screen hero.
+- **Hero**: The name flips in letter by letter as you scroll, over a globe of connected nodes with signals running along its edges.
+- **Arch reveals and a circle wipe**: Sections open through an arch that widens to fill the window; a golden disc grows to cover the screen before the tech stack.
+- **Code scene**: A pinned editor window types a short Python class as you scroll.
+- **Project Showcase**: A numbered index of nine projects with descriptions, technology tags and GitHub links. On wide screens one sticky arch previews the project under the cursor.
+- **Spotlight**: In the story section a circle follows the cursor and shows a golden copy of the section with the illustration.
+- **Variable type**: The large titles get heavier letter by letter near the cursor, using the font's weight axis.
+- **Contact**: A form that hands the message to the visitor's email app, plus copy-to-clipboard for the address.
+- **Responsive**: One layout from phones to large displays; the header folds into a pill menu on small screens.
+- **Accessible**: Semantic headings, visible focus states, readable without JavaScript.
 
 ## 💻 Running Locally
 
@@ -46,8 +50,8 @@ Since this is a static website, you can run it without any complex installation:
 
 ```text
 ├── index.html        # Main entry point
-├── style.css         # Core design system and responsive styles
-├── main.js           # Interactive features (toggles, scroll logic, cursor)
+├── style.css         # Design tokens, layout and responsive styles
+├── main.js           # Scroll scenes, hero canvas, menu, contact form
 ├── src/
 │   ├── png/          # Logos, icons and avatars
 │   ├── webp/         # Optimized photos and project previews

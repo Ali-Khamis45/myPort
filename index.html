@@ -3,10 +3,9 @@
 
 <head>
   <meta charset="UTF-8" />
-  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="robots" content="index, follow" />
-  <meta name="theme-color" content="#000" />
+  <meta name="theme-color" content="#3B2926" />
   <meta name="description"
     content="Ali Khamis | Full-Stack Developer & AI Engineer. I focus on building intelligent software solutions, machine learning models, and scalable applications." />
   <meta name="keywords"
@@ -40,694 +39,670 @@
 
   <title>Ali Khamis | Portfolio</title>
   <link rel="icon" type="image/png" href="src/png/main-favicon.png" />
-  <!-- aos cdn -->
-  <link rel="stylesheet" href="https://unpkg.com/aos@2.3.4/dist/aos.css" />
-  <!-- stylesheet -->
-  <link rel="stylesheet" href="style.css" />
-  <!-- google fonts-->
+
+  <!-- Marks the page as scripted before first paint, so the intro and the
+       scroll reveals only hide content when the script is there to show it.
+       The timer is a safety net: the page always opens, even if main.js fails. -->
+  <script>
+    (function (root) {
+      root.classList.add("js", "is-loading");
+      setTimeout(function () {
+        root.classList.add("is-loaded");
+        root.classList.remove("is-loading");
+      }, 6000);
+    })(document.documentElement);
+  </script>
+
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@300..700&display=swap" />
+  <link rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,100..900,0..100,0..1;1,9..144,100..900,0..100,0..1&family=Inter:wght@400..700&family=Fira+Code:wght@400;500&display=swap" />
+  <link rel="stylesheet" href="style.css" />
 </head>
 
-<body class="body">
-  <audio loop="" id="audioPlayer" preload="none" style="display: none">
-    <source src="src/mp3/preloader.mp3" type="audio/mpeg" />
-  </audio>
-  <div id="preloader"></div>
-  <noscript>Please enable JavaScript to view this site.</noscript>
+<body>
+  <!-- shared icons -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-arrow" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6"
+      stroke-linecap="round" stroke-linejoin="round">
+      <path d="M1 7h12M8 2l5 5-5 5" />
+    </symbol>
+  </svg>
 
-  <header>
-    <div class="cursor-inner" id="cursor-inner"></div>
-    <div class="cursor-outer" id="cursor-outer"></div>
+  <!-- intro: an arch that opens into the hero -->
+  <div class="loader" aria-hidden="true">
+    <div class="loader__arch"></div>
+    <div class="loader__mark wordmark-text">ALI <em>Khamis</em></div>
+  </div>
 
-    <div class="navbar" id="navbar">
-      <div class="hey">Hey!</div>
-      <div class="logo">
-        <div class="logo-top">
-          <img src="src/png/nav-avatar.png" alt="Ali Khamis avatar" id="nav-avatar" />
+  <div class="grain" aria-hidden="true"></div>
+
+  <header class="site-header is-on-dark" id="site-header">
+    <nav class="nav" id="nav" aria-label="Main">
+      <button type="button" class="nav__toggle" id="nav-toggle" aria-label="Menu" aria-expanded="false"
+        aria-controls="nav-panel">
+        <span></span><span></span>
+      </button>
+      <div class="nav__panel" id="nav-panel">
+        <div class="nav__panel-inner">
+          <ul class="nav__links">
+            <li><a class="nav__link" href="#about">About</a></li>
+            <li><a class="nav__link" href="#skills">Skills</a></li>
+            <li><a class="nav__link" href="#work">Work</a></li>
+            <li><a class="nav__link" href="#story">Story</a></li>
+          </ul>
+          <a class="btn btn--gold nav__cta" href="#contact">
+            <span class="btn__label">Get in touch</span>
+            <span class="btn__circle"><svg class="icon"><use href="#i-arrow" /></svg></span>
+          </a>
         </div>
       </div>
-      <nav class="navbar-tabs" id="navbar-tabs" aria-label="Main">
-        <ul class="navbar-tabs-ul">
-          <li class="navbar-tabs-li home activeThistab" data-aos="fade-down" data-aos-delay="100">
-            <a href="#home" aria-label="Home">
-              &#60;/Home&#62;
-            </a>
-          </li>
+    </nav>
 
-          <li class="navbar-tabs-li about" data-aos="fade-down" data-aos-delay="300">
-            <a href="#about" aria-label="About me">
-              &#60;/AboutMe&#62;
-            </a>
-          </li>
+    <a class="wordmark wordmark-text" href="#top" aria-label="Ali Khamis, back to top">ALI <em>Khamis</em></a>
 
-          <li class="navbar-tabs-li skills" data-aos="fade-down" data-aos-delay="500">
-            <a href="#skills" aria-label="Skills">
-              &#60;/Skills&#62;
-            </a>
-          </li>
-
-          <li class="navbar-tabs-li projects" data-aos="fade-down" data-aos-delay="700">
-            <a href="#projects" aria-label="Projects">
-              &#60;/Projects&#62;
-            </a>
-          </li>
-
-          <li class="navbar-tabs-li video-demo" data-aos="fade-down" data-aos-delay="900">
-            <a href="#video-demo" aria-label="Motion graphics">
-              &#60;/Motion&#62;
-            </a>
-          </li>
-
-          <li class="navbar-tabs-li contact" data-aos="fade-down" data-aos-delay="1100">
-            <a href="#contact" aria-label="Contact">
-              &#60;/Contact&#62;
-            </a>
-          </li>
-        </ul>
-      </nav>
-      <!-- navbar tabs ends -->
-    </div>
+    <a class="btn site-header__cta" href="#contact">
+      <span class="btn__label">Get in touch</span>
+      <span class="btn__circle"><svg class="icon"><use href="#i-arrow" /></svg></span>
+    </a>
   </header>
-  <!-- header ends here -->
 
-  <main>
-    <!-- hamburger -->
-    <div class="hamburger" id="hamburger" data-aos="fade">
-      <div class="hamburgerbase">
-        <button id="hamburger-button" onclick="hamburgerMenu()" aria-label="Menu">
-          <span class="burger-bar" id="burger-bar1"></span>
-          <span class="burger-bar" id="burger-bar2"></span>
-          <span class="burger-bar" id="burger-bar3"></span>
-        </button>
-      </div>
-    </div>
-    <!-- hamburger -->
-    <div class="mobiletogglemenu" id="mobiletogglemenu">
-      <ul class="mobile-navbar-tabs-ul" id="mobile-ul">
-        <li id="home-mobile-tab" class="mobile-navbar-tabs-li home activeThismobiletab" onclick="hidemenubyli()">
-          <a href="#home" aria-label="Home">
-            &#60;/Home&#62;
-          </a>
-        </li>
+  <main id="top">
+    <!-- hero: pinned while the name flips in over the network -->
+    <section class="hero" id="hero" aria-label="Introduction">
+      <div class="hero__stage">
+        <canvas class="hero__canvas" id="globe" aria-hidden="true"></canvas>
 
-        <li id="aboutme-mobile-tab" class="mobile-navbar-tabs-li about" onclick="hidemenubyli()">
-          <a href="#about" aria-label="About me">
-            &#60;/AboutMe&#62;
-          </a>
-        </li>
-        <li id="skills-mobile-tab" class="mobile-navbar-tabs-li skills" onclick="hidemenubyli()">
-          <a href="#skills" aria-label="Skills">
-            &#60;/Skills&#62;
-          </a>
-        </li>
-        <li id="projects-mobile-tab" class="mobile-navbar-tabs-li projects" onclick="hidemenubyli()">
-          <a href="#projects" aria-label="Projects">
-            &#60;/Projects&#62;
-          </a>
-        </li>
-        <li id="motion-mobile-tab" class="mobile-navbar-tabs-li video-demo" onclick="hidemenubyli()">
-          <a href="#video-demo" aria-label="Motion graphics">
-            &#60;/Motion&#62;
-          </a>
-        </li>
-        <li id="contact-mobile-tab" class="mobile-navbar-tabs-li contact" onclick="hidemenubyli()">
-          <a href="#contact" aria-label="Contact">
-            &#60;/Contact&#62;
-          </a>
-        </li>
-      </ul>
-    </div>
-    <!-- mobile toggle menu ends -->
+        <h1 class="hero__title">
+          <span class="sr-only">Ali Khamis, Full-Stack Developer &amp; AI Engineer</span>
+          <span class="hero__word" aria-hidden="true"><span class="l">A</span><span class="l">l</span><span
+              class="l">i</span></span>
+          <span class="hero__word" aria-hidden="true"><span class="l">K</span><span class="l">h</span><span
+              class="l">a</span><span class="l">m</span><span class="l">i</span><span class="l">s</span></span>
+        </h1>
 
-    <section class="landing-page-container" id="home">
-      <div class="blob"></div>
-
-      <div class="text-content">
-        <h1 class="sr-only">Namaste(); I'm Ali Khamis. Full-Stack Developer &amp; AI Engineer.</h1>
-        <article id="hello-friend" aria-hidden="true" data-aos="fade-up" data-aos-delay="0">
-          <p class="jello">N</p>
-          <p class="jello">a</p>
-          <p class="jello">m</p>
-          <p class="jello">a</p>
-          <p class="jello">s</p>
-          <p class="jello">t</p>
-          <p class="jello">e</p>
-          <p class="jello">(</p>
-          <p class="jello">)</p>
-          <p class="jello">;</p>
-          &nbsp;
-          <p class="jello">I</p>
-          <p class="jello">'</p>
-          <p class="jello">m</p>
-        </article>
-        <article id="name" aria-hidden="true" data-aos="fade-up" data-aos-delay="200">
-          <p class="jello">A</p>
-          <p class="jello">l</p>
-          <p class="jello">i</p>
-          &nbsp;
-          <p class="jello">K</p>
-          <p class="jello">h</p>
-          <p class="jello">a</p>
-          <p class="jello">m</p>
-          <p class="jello">i</p>
-          <p class="jello">s</p>
-          <p class="jello">.</p>
-        </article>
-
-        <article id="work" aria-hidden="true" data-aos="fade-up" data-aos-delay="400">
-          <div>
-            <p class="jello">F</p>
-            <p class="jello">u</p>
-            <p class="jello">l</p>
-            <p class="jello">l</p>
-            <p class="jello">-</p>
-            <p class="jello">S</p>
-            <p class="jello">t</p>
-            <p class="jello">a</p>
-            <p class="jello">c</p>
-            <p class="jello">k</p>
-          </div>
-          &nbsp;
-          <div>
-            <p class="jello">D</p>
-            <p class="jello">e</p>
-            <p class="jello">v</p>
-            <p class="jello">e</p>
-            <p class="jello">l</p>
-            <p class="jello">o</p>
-            <p class="jello">p</p>
-            <p class="jello">e</p>
-            <p class="jello">r</p>
-          </div>
-          &nbsp;
-          <div>
-            <p class="jello">&</p>
-          </div>
-          &nbsp;
-          <div>
-            <p class="jello">A</p>
-            <p class="jello">I</p>
-          </div>
-          &nbsp;
-          <div>
-            <p class="jello">E</p>
-            <p class="jello">n</p>
-            <p class="jello">g</p>
-            <p class="jello">i</p>
-            <p class="jello">n</p>
-            <p class="jello">e</p>
-            <p class="jello">e</p>
-            <p class="jello">r</p>
-            <p class="jello">.</p>
-          </div>
-        </article>
-        <p id="info-para" data-aos="fade-up" data-aos-delay="600">
-          I am a passionate Full-Stack Developer and AI Engineer with strong experience in building intelligent software
-          solutions and scalable applications. My work focuses on combining software engineering, machine learning, and
-          practical problem-solving to deliver real-world impactful systems.
+        <p class="hero__tag" id="hero-tag">
+          Full-stack developer &amp; AI engineer,<br />
+          building <a class="uline" href="#work">intelligent software</a>.
         </p>
-        <div class="contact-btn-div" data-aos="fade-up" data-aos-delay="800">
-          <div class="hero-buttons">
-            <a href="https://github.com/Ali-Khamis45" target="_blank" rel="noopener" class="letsTalkBtn">
-              <span class="letsTalkBtn-text">GitHub Profile</span>
-              <span class="letsTalkBtn-BG"></span>
-            </a>
-            <a href="src/pdf/Ali-Khamis-Resume.pdf" download="Ali-Khamis-Resume.pdf" class="letsTalkBtn"
-              aria-label="Download resume (PDF)">
-              <span class="letsTalkBtn-text">Download CV</span>
-              <span class="letsTalkBtn-BG"></span>
-            </a>
-          </div>
-          <div class="setting-container" id="setting-container">
-            <input type="checkbox" id="switchforsetting" onclick="settingtoggle()" />
 
-            <label for="switchforsetting" class="needtobeinvert" id="labelforsetting" tabindex="0" role="button"
-              aria-label="Settings for sound and appearance"></label>
-
-            <div class="visualmodetogglebuttoncontainer" id="visualmodetogglebuttoncontainer">
-              <input type="checkbox" id="switchforvisualmode" onclick="visualmode()" />
-              <label for="switchforvisualmode" id="labelforvisualmode" tabindex="0" role="button"
-                aria-label="Toggle light / dark mode"></label>
-            </div>
-
-            <div class="soundtogglebuttoncontainer" id="soundtogglebuttoncontainer">
-              <input type="checkbox" id="switchforsound" onclick="playpause()" />
-              <label for="switchforsound" id="labelforsound" tabindex="0" role="button" aria-label="Toggle sound"
-                class="needtobeinvert"></label>
-            </div>
-          </div>
-          <!-- setting div ends -->
-        </div>
-        <!-- contact-btn-div -->
+        <a class="hero__scroll" id="hero-scroll" href="#statement">
+          <span>Scroll to discover</span>
+          <span class="hero__scroll-circle"><svg class="icon icon--down"><use href="#i-arrow" /></svg></span>
+        </a>
       </div>
-
     </section>
-    <!-- landing page ends here -->
-    <section class="about-section-container" id="about" data-aos="fade-up">
-      <div class="about-section">
-        <div class="section-heading">
-          <h2 class="section-heading-article" aria-label="About me">
-            &#60;/AboutMe&#62;
-          </h2>
-          <p class="sectionHeadingP"></p>
-        </div>
 
-        <div class="info-dp-section">
-          <div class="about-info">
-            <p>
-              I have developed multiple end-to-end projects ranging from AI-powered prediction models to fully
-              functional desktop and application systems using Python and modern development practices. One of my key
-              projects includes a Machine Learning Credit Risk Prediction System achieving 93% accuracy, designed to
-              support data-driven financial decision-making.
-            </p>
-            <br />
-            <p>
-              In the field of Artificial Intelligence, I work with Deep Learning and Computer Vision models, including
-              medical image analysis projects such as pneumonia detection systems. I am experienced in data
-              preprocessing, model training, evaluation, and performance optimization.
-            </p>
-            <br />
-            <p>
-              Alongside software development, I bring professional experience as a Video Editor and Motion Graphics
-              Designer, allowing me to bridge the gap between technical systems and visual storytelling — creating
-              polished, user-focused digital experiences.
-            </p>
-          </div>
+    <!-- statement: opens through an arch over the hero -->
+    <section class="statement" id="statement" data-mask>
+      <div class="statement__inner">
+        <h2 class="statement__text">
+          <span class="sr-only">Intelligent systems, built for the real world.</span>
+          <span class="line" aria-hidden="true"><em>Intelligent</em></span>
+          <span class="line" aria-hidden="true"><em>systems –</em> Built</span>
+          <span class="line" aria-hidden="true"><sup>for</sup> <em>the</em> <span class="caps">Real</span></span>
+          <span class="line" aria-hidden="true"><span class="caps">World</span><sup class="star">*</sup></span>
+        </h2>
+        <p class="statement__note line">* and the people who use it.</p>
+      </div>
+    </section>
 
-          <div class="dp" data-aos="fade-up">
-            <img src="src/webp/ali-avatar.webp" alt="Portrait of Ali Khamis" width="460" height="460" loading="lazy"
-              decoding="async" />
+    <!-- about -->
+    <section class="intro" id="about" data-mask>
+      <div class="intro__top">
+        <div class="wrap intro__grid">
+          <figure class="intro__arch">
+            <img src="src/webp/ali-avatar.webp" alt="Portrait of Ali Khamis" width="1380" height="1380" />
+          </figure>
+          <div class="intro__copy" data-reveal>
+            <p class="lead">
+              I'm a Full-Stack Developer and AI Engineer with strong experience in building intelligent software
+              solutions and scalable applications.
+            </p>
+            <div class="intro__actions">
+              <a class="btn" href="src/pdf/Ali-Khamis-Resume.pdf" download="Ali-Khamis-Resume.pdf"
+                aria-label="Download resume (PDF)">
+                <span class="btn__label">Download CV</span>
+                <span class="btn__circle"><svg class="icon icon--down"><use href="#i-arrow" /></svg></span>
+              </a>
+              <a class="btn btn--ink" href="https://github.com/Ali-Khamis45" target="_blank" rel="noopener">
+                <span class="btn__label">GitHub profile</span>
+                <span class="btn__circle"><svg class="icon"><use href="#i-arrow" /></svg></span>
+              </a>
+            </div>
           </div>
         </div>
       </div>
-    </section>
-    <!-- about section ends  -->
 
-    <section class="skills-section-container" id="skills">
-      <div class="skills-section">
-        <div class="section-heading" data-aos="fade-up">
-          <h2 class="section-heading-article" aria-label="Skills">
-            &#60;/Skills&#62;
-          </h2>
-          <p class="sectionHeadingP"></p>
+      <h2 class="bigtitle" data-bigtitle>
+        <span class="sr-only">Tech stack: explore the tools I build with</span>
+        <span class="bigtitle__side bigtitle__side--l" aria-hidden="true">Tech <span
+            class="bigtitle__paren">(</span></span>
+        <span class="bigtitle__note" aria-hidden="true">
+          <span><span>Explore</span></span>
+          <span><span>the tools</span></span>
+          <span><span>I build</span></span>
+          <span><span>with</span></span>
+        </span>
+        <span class="bigtitle__side bigtitle__side--r" aria-hidden="true"><span class="bigtitle__paren">)</span>
+          Stack</span>
+      </h2>
+    </section>
+
+    <!-- a golden circle grows over the title and dissolves into the stack -->
+    <div class="wipe" id="wipe" aria-hidden="true">
+      <div class="wipe__stage">
+        <div class="wipe__disc"></div>
+      </div>
+    </div>
+
+    <!-- skills -->
+    <section class="stack" id="skills">
+      <div class="panel">
+        <span class="pill" data-reveal>Explore the stack</span>
+
+        <div class="stack__group stack__group--light" data-reveal>
+          <h3 class="stack__label"><span>01</span> Languages &amp; front end</h3>
+          <ul class="stack__list">
+            <li class="stack__item">Python <i class="stack__logo"><img src="src/png/pythonlogo.png" alt="" loading="lazy" /></i></li>
+            <li class="stack__item">C# <i class="stack__logo"><img src="src/svg/csharplogo.svg" alt="" loading="lazy" /></i></li>
+            <li class="stack__item">JavaScript <i class="stack__logo"><img src="src/png/jslogo.png" alt="" loading="lazy" /></i></li>
+            <li class="stack__item">TypeScript <i class="stack__logo"><img src="src/svg/stack/typescript.svg" alt="" loading="lazy" /></i></li>
+            <li class="stack__item">HTML <i class="stack__logo"><img src="src/png/htmllogo.png" alt="" loading="lazy" /></i></li>
+            <li class="stack__item">CSS <i class="stack__logo"><img src="src/png/csslogo.png" alt="" loading="lazy" /></i></li>
+            <li class="stack__item">React <i class="stack__logo"><img src="src/svg/stack/react.svg" alt="" loading="lazy" /></i></li>
+            <li class="stack__item">Angular <i class="stack__logo"><img src="src/svg/stack/angular.svg" alt="" loading="lazy" /></i></li>
+            <li class="stack__item">Tailwind CSS <i class="stack__logo"><img src="src/svg/stack/tailwindcss.svg" alt="" loading="lazy" /></i></li>
+          </ul>
         </div>
 
-        <div class="frontend-dev-section">
-          <h3 class="frontend-dev-heading" data-aos="fade-up">
-            Tech Stack
-          </h3>
-          <ul class="tech-stack-wrapper">
-            <li class="tech-stack-box" data-aos="fade-up">
-              <img src="./src/png/pythonlogo.png" alt="Python skill" class="tech-stack-logo" loading="lazy" decoding="async" />
-              <span class="tooltip">PYTHON</span>
-            </li>
+        <div class="stack__group stack__group--medium" data-reveal>
+          <h3 class="stack__label"><span>02</span> Back end &amp; data</h3>
+          <ul class="stack__list">
+            <li class="stack__item">ASP.NET Core <i class="stack__logo"><img src="src/svg/stack/dotnetcore.svg" alt="" loading="lazy" /></i></li>
+            <li class="stack__item">Node.js <i class="stack__logo"><img src="src/svg/stack/nodejs.svg" alt="" loading="lazy" /></i></li>
+            <li class="stack__item">SQL Server <i class="stack__logo"><img src="src/svg/stack/microsoftsqlserver.svg" alt="" loading="lazy" /></i></li>
+            <li class="stack__item">MongoDB <i class="stack__logo"><img src="src/svg/stack/mongodb.svg" alt="" loading="lazy" /></i></li>
+          </ul>
+        </div>
 
-            <li class="tech-stack-box" data-aos="fade-up">
-              <img src="./src/svg/csharplogo.svg" alt="C# skill" class="tech-stack-logo" loading="lazy" decoding="async" />
-              <span class="tooltip">C#</span>
-            </li>
+        <div class="stack__group stack__group--italic" data-reveal>
+          <h3 class="stack__label"><span>03</span> AI &amp; machine learning</h3>
+          <ul class="stack__list">
+            <li class="stack__item">ML &amp; Deep Learning <i class="stack__logo"><img src="src/webp/mllogo.webp" alt="" loading="lazy" /></i></li>
+            <li class="stack__item">TensorFlow <i class="stack__logo"><img src="src/svg/stack/tensorflow.svg" alt="" loading="lazy" /></i></li>
+            <li class="stack__item">PyTorch <i class="stack__logo"><img src="src/svg/stack/pytorch.svg" alt="" loading="lazy" /></i></li>
+            <li class="stack__item">scikit-learn <i class="stack__logo"><img src="src/svg/stack/scikitlearn-light.svg" alt="" loading="lazy" /></i></li>
+            <li class="stack__item">Pandas <i class="stack__logo"><img src="src/svg/stack/pandas-light.svg" alt="" loading="lazy" /></i></li>
+            <li class="stack__item">Computer Vision <i class="stack__logo"><img src="src/png/OpenCV.png" alt="" loading="lazy" /></i></li>
+          </ul>
+        </div>
 
-            <li class="tech-stack-box" data-aos="fade-up">
-              <img src="./src/png/jslogo.png" alt="js skill" class="tech-stack-logo" loading="lazy" decoding="async" />
-              <span class="tooltip">JS</span>
-            </li>
-
-            <li class="tech-stack-box" data-aos="fade-up">
-              <img src="./src/svg/stack/typescript.svg" alt="TypeScript skill" class="tech-stack-logo tech-stack-logo-svg" loading="lazy" decoding="async" />
-              <span class="tooltip">TYPESCRIPT</span>
-            </li>
-
-            <li class="tech-stack-box" data-aos="fade-up">
-              <img src="./src/png/htmllogo.png" alt="Html skill" class="tech-stack-logo" loading="lazy" decoding="async" />
-              <span class="tooltip">HTML</span>
-            </li>
-
-            <li class="tech-stack-box" data-aos="fade-up">
-              <img src="./src/png/csslogo.png" alt="css skill" class="tech-stack-logo" loading="lazy" decoding="async" />
-              <span class="tooltip">CSS</span>
-            </li>
-
-            <li class="tech-stack-box" data-aos="fade-up">
-              <img src="./src/svg/stack/react.svg" alt="React skill" class="tech-stack-logo tech-stack-logo-svg" loading="lazy" decoding="async" />
-              <span class="tooltip">REACT</span>
-            </li>
-
-            <li class="tech-stack-box" data-aos="fade-up">
-              <img src="./src/svg/stack/angular.svg" alt="Angular skill" class="tech-stack-logo tech-stack-logo-svg" loading="lazy" decoding="async" />
-              <span class="tooltip">ANGULAR</span>
-            </li>
-
-            <li class="tech-stack-box" data-aos="fade-up">
-              <img src="./src/svg/stack/tailwindcss.svg" alt="Tailwind CSS skill" class="tech-stack-logo tech-stack-logo-svg" loading="lazy" decoding="async" />
-              <span class="tooltip">TAILWIND</span>
-            </li>
-
-            <li class="tech-stack-box" data-aos="fade-up">
-              <img src="./src/svg/stack/dotnetcore.svg" alt="ASP.NET Core skill" class="tech-stack-logo tech-stack-logo-svg" loading="lazy" decoding="async" />
-              <span class="tooltip">ASP.NET CORE</span>
-            </li>
-
-            <li class="tech-stack-box" data-aos="fade-up">
-              <img src="./src/svg/stack/nodejs.svg" alt="Node.js skill" class="tech-stack-logo tech-stack-logo-svg" loading="lazy" decoding="async" />
-              <span class="tooltip">NODE.JS</span>
-            </li>
-
-            <li class="tech-stack-box" data-aos="fade-up">
-              <img src="./src/svg/stack/microsoftsqlserver.svg" alt="SQL Server skill" class="tech-stack-logo tech-stack-logo-svg" loading="lazy" decoding="async" />
-              <span class="tooltip">SQL SERVER</span>
-            </li>
-
-            <li class="tech-stack-box" data-aos="fade-up">
-              <img src="./src/svg/stack/mongodb.svg" alt="MongoDB skill" class="tech-stack-logo tech-stack-logo-svg" loading="lazy" decoding="async" />
-              <span class="tooltip">MONGODB</span>
-            </li>
-
-            <li class="tech-stack-box" data-aos="fade-up">
-              <img src="./src/webp/mllogo.webp" alt="ML skill" class="tech-stack-logo" loading="lazy" decoding="async" />
-              <span class="tooltip">ML & DL</span>
-            </li>
-
-            <li class="tech-stack-box" data-aos="fade-up">
-              <img src="./src/svg/stack/tensorflow.svg" alt="TensorFlow skill" class="tech-stack-logo tech-stack-logo-svg" loading="lazy" decoding="async" />
-              <span class="tooltip">TENSORFLOW</span>
-            </li>
-
-            <li class="tech-stack-box" data-aos="fade-up">
-              <img src="./src/svg/stack/pytorch.svg" alt="PyTorch skill" class="tech-stack-logo tech-stack-logo-svg" loading="lazy" decoding="async" />
-              <span class="tooltip">PYTORCH</span>
-            </li>
-
-            <li class="tech-stack-box" data-aos="fade-up">
-              <img src="./src/svg/stack/scikitlearn.svg" alt="scikit-learn skill" class="tech-stack-logo tech-stack-logo-svg logo-dark-only" loading="lazy" decoding="async" />
-              <img src="./src/svg/stack/scikitlearn-light.svg" alt="" class="tech-stack-logo tech-stack-logo-svg logo-light-only" loading="lazy" decoding="async" />
-              <span class="tooltip">SCIKIT-LEARN</span>
-            </li>
-
-            <li class="tech-stack-box" data-aos="fade-up">
-              <img src="./src/svg/stack/pandas.svg" alt="Pandas skill" class="tech-stack-logo tech-stack-logo-svg logo-dark-only" loading="lazy" decoding="async" />
-              <img src="./src/svg/stack/pandas-light.svg" alt="" class="tech-stack-logo tech-stack-logo-svg logo-light-only" loading="lazy" decoding="async" />
-              <span class="tooltip">PANDAS</span>
-            </li>
-
-            <li class="tech-stack-box" data-aos="fade-up">
-              <img src="./src/png/OpenCV.png" alt="CV skill" class="tech-stack-logo" loading="lazy" decoding="async" />
-              <span class="tooltip">COMPUTER VISION</span>
-            </li>
-
-            <li class="tech-stack-box" data-aos="fade-up">
-              <img src="./src/png/gitlogo.png" alt="git skill" class="tech-stack-logo" loading="lazy" decoding="async" />
-              <span class="tooltip">GIT</span>
-            </li>
-
-            <li class="tech-stack-box" data-aos="fade-up">
-              <img src="./src/png/githublogo.png" alt="github skill" class="tech-stack-logo needtobeinvert" loading="lazy" decoding="async" />
-              <span class="tooltip">GITHUB</span>
-            </li>
-
-            <li class="tech-stack-box" data-aos="fade-up">
-              <img src="./src/png/figmalogo.png" alt="figma skill" class="tech-stack-logo" loading="lazy" decoding="async" />
-              <span class="tooltip">FIGMA</span>
-            </li>
-
-            <li class="tech-stack-box" data-aos="fade-up">
-              <img src="./src/png/pslogo.png" alt="photoshop skill" class="tech-stack-logo" loading="lazy" decoding="async" />
-              <span class="tooltip">ADOBE PS</span>
-            </li>
-
-            <li class="tech-stack-box" data-aos="fade-up">
-              <img src="./src/png/ailogo.png" alt="adobe illustrator skill" class="tech-stack-logo" loading="lazy" decoding="async" />
-              <span class="tooltip">ADOBE AI</span>
-            </li>
+        <div class="stack__group stack__group--bold-italic" data-reveal>
+          <h3 class="stack__label"><span>04</span> Tools &amp; design</h3>
+          <ul class="stack__list">
+            <li class="stack__item">Git <i class="stack__logo"><img src="src/png/gitlogo.png" alt="" loading="lazy" /></i></li>
+            <li class="stack__item">GitHub <i class="stack__logo"><img class="invert" src="src/png/githublogo.png" alt="" loading="lazy" /></i></li>
+            <li class="stack__item">Figma <i class="stack__logo"><img src="src/png/figmalogo.png" alt="" loading="lazy" /></i></li>
+            <li class="stack__item">Photoshop <i class="stack__logo"><img src="src/png/pslogo.png" alt="" loading="lazy" /></i></li>
+            <li class="stack__item">Illustrator <i class="stack__logo"><img src="src/png/ailogo.png" alt="" loading="lazy" /></i></li>
           </ul>
         </div>
       </div>
     </section>
-    <!-- skills section ends -->
-    <section class="projects-section-container" id="projects">
-      <div class="projects-section-div">
-        <div class="section-heading" data-aos="fade-up">
-          <h2 class="section-heading-article" aria-label="Projects">
-            &#60;/Projects&#62;
-          </h2>
-          <p class="sectionHeadingP"></p>
-        </div>
-        <div class="project-boxes-div">
-          <div data-aos="fade-up" class="project-box-wrapper">
-            <div class="project-box">
-              <div class="info-div">
-                <img src="src/webp/mllogo.webp" alt="ML icon" class="faviconforProject" loading="lazy" decoding="async" />
-                <article class="ProjectHeading">AI Credit Risk & Loan Default Prediction</article>
-                <p class="ProjectDescription">
-                  A Machine Learning Credit Risk Prediction System achieving 93% accuracy, designed to support
-                  data-driven financial decision-making.
-                </p>
-                <ul class="project-tags" aria-label="Technologies">
-                  <li>Python</li>
-                  <li>Scikit-learn</li>
-                  <li>Pandas</li>
-                  <li>Gradio</li>
-                </ul>
-                <div class="project-buttons">
-                  <a href="https://github.com/Ali-Khamis45/seconedMlproject" target="_blank" rel="noopener" class="cta"
-                    aria-label="View AI Credit Risk project on GitHub">
-                    <span>View on GitHub</span>
-                    <svg viewBox="0 0 13 10" height="10px" width="15px">
-                      <path d="M1,5 L11,5"></path>
-                      <polyline points="8 1 12 5 8 9"></polyline>
-                    </svg>
-                  </a>
-                </div>
-              </div>
-              <div class="image-div">
-                <img src="src/webp/ai-credit-risk.webp" alt="AI Credit Risk preview" loading="lazy" decoding="async" />
-              </div>
-            </div>
+
+    <!-- big line: every letter gets heavier near the cursor -->
+    <section class="usp" id="usp">
+      <div class="usp__inner">
+        <span class="pill" data-reveal>How I work</span>
+        <h2 class="vartitle" data-var>From models<br />that predict<br />to products<br />that ship</h2>
+      </div>
+    </section>
+
+    <!-- code that types itself as you scroll -->
+    <section class="code" id="code" data-mask aria-label="Ali Khamis, written as code">
+      <div class="code__stage">
+        <div class="code__window">
+          <div class="code__bar" aria-hidden="true">
+            <span class="code__dots"><i></i><i></i><i></i></span>
+            <span class="code__file">ali_khamis.py</span>
+            <span class="code__pct" id="code-pct">scroll to run</span>
           </div>
-          <!-- ---------------------- -->
-          <div data-aos="fade-up" class="project-box-wrapper">
-            <div class="project-box">
-              <div class="info-div">
-                <img src="src/webp/mllogo.webp" alt="DL icon" class="faviconforProject" loading="lazy" decoding="async" />
-                <article class="ProjectHeading">Pneumonia Detection using Deep Learning</article>
-                <p class="ProjectDescription">
-                  A medical AI interface for Pneumonia Detection using Deep Learning models, improving diagnostic
-                  accuracy through automated image analysis.
-                </p>
-                <ul class="project-tags" aria-label="Technologies">
-                  <li>TensorFlow</li>
-                  <li>DenseNet121</li>
-                  <li>EfficientNet</li>
-                  <li>Swin Transformer</li>
-                </ul>
-                <div class="project-buttons">
-                  <span class="cta cta-disabled" aria-disabled="true">
-                    <span>Private Repo</span>
-                  </span>
-                </div>
-              </div>
-              <div class="image-div">
-                <img src="src/webp/pneumonia-detection.webp" alt="Pneumonia Detection preview" loading="lazy" decoding="async" />
-              </div>
-            </div>
-          </div>
-          <!-- ---------------------- -->
-          <div data-aos="fade-up" class="project-box-wrapper">
-            <div class="project-box">
-              <div class="info-div">
-                <img src="src/png/pythonlogo.png" alt="Python icon" class="faviconforProject" loading="lazy" decoding="async" />
-                <article class="ProjectHeading">Quran Desktop Application</article>
-                <p class="ProjectDescription">
-                  A lightweight Python desktop app that shows Quran verses in Arabic and English, with a dark-themed GUI
-                  and a background mode that sends periodic desktop notifications. Works offline too.
-                </p>
-                <ul class="project-tags" aria-label="Technologies">
-                  <li>Python</li>
-                  <li>Tkinter</li>
-                  <li>REST API</li>
-                </ul>
-                <div class="project-buttons">
-                  <a href="https://github.com/Ali-Khamis45/Quran-Reminder-App" target="_blank" rel="noopener" class="cta"
-                    aria-label="View Quran Desktop App on GitHub">
-                    <span>View on GitHub</span>
-                    <svg viewBox="0 0 13 10" height="10px" width="15px">
-                      <path d="M1,5 L11,5"></path>
-                      <polyline points="8 1 12 5 8 9"></polyline>
-                    </svg>
-                  </a>
-                </div>
-              </div>
-              <div class="image-div">
-                <img src="src/webp/quran-app.webp" alt="Quran App preview" loading="lazy" decoding="async" />
-              </div>
-            </div>
-          </div>
-          <!-- ---------------------- -->
-          <div data-aos="fade-up" class="project-box-wrapper">
-            <div class="project-box">
-              <div class="info-div">
-                <img src="src/svg/csharplogo.svg" alt="C# icon" class="faviconforProject" loading="lazy" decoding="async" />
-                <article class="ProjectHeading">Employee CRUD System</article>
-                <p class="ProjectDescription">
-                  A C# console application for managing employee records with full Create, Read, Update and Delete,
-                  built to demonstrate core OOP: inheritance, abstraction and encapsulation.
-                </p>
-                <ul class="project-tags" aria-label="Technologies">
-                  <li>C#</li>
-                  <li>.NET</li>
-                  <li>OOP</li>
-                </ul>
-                <div class="project-buttons">
-                  <a href="https://github.com/Ali-Khamis45/Employee-CRUD-System-using-c-" target="_blank" rel="noopener" class="cta"
-                    aria-label="View Employee CRUD System on GitHub">
-                    <span>View on GitHub</span>
-                    <svg viewBox="0 0 13 10" height="10px" width="15px">
-                      <path d="M1,5 L11,5"></path>
-                      <polyline points="8 1 12 5 8 9"></polyline>
-                    </svg>
-                  </a>
-                </div>
-              </div>
-              <div class="image-div">
-                <img src="src/webp/crud-system.webp" alt="CRUD System preview" loading="lazy" decoding="async" />
-              </div>
-            </div>
-          </div>
+          <pre class="code__pre" id="code-pre"># ali_khamis.py
+from career import Engineer
+
+class AliKhamis(Engineer):
+    role  = ["Full-Stack Developer", "AI Engineer"]
+    stack = ["Python", "C#", "TypeScript", "PyTorch"]
+
+    def build(self, idea):
+        model = self.train(idea.data)       # ML
+        app   = self.ship(model, ui="web")  # full-stack
+        return app                          # real impact
+
+AliKhamis().build("your next idea")</pre>
         </div>
       </div>
     </section>
 
-    <section class="video-section-container" id="video-demo" data-aos="fade-up">
-      <div class="video-section-div">
-        <div class="section-heading">
-          <h2 class="section-heading-article" aria-label="Motion graphics">
-            &#60;/MotionGraphics&#62;
-          </h2>
-          <p class="sectionHeadingP"></p>
-        </div>
-        <div class="video-container-wrapper">
-          <div class="video-container">
-            <iframe src="https://drive.google.com/file/d/17ojc7XCXKqYMcxXWPEXEVg6J143OvhJB/preview" width="640"
-              height="480" title="Motion graphics showreel" loading="lazy" allow="autoplay" allowfullscreen>
-            </iframe>
-          </div>
+    <!-- work -->
+    <section class="work" id="work" data-mask>
+      <h2 class="bigtitle bigtitle--work" data-bigtitle>
+        <span class="sr-only">The work: nine projects, newest first</span>
+        <span class="bigtitle__side bigtitle__side--l" aria-hidden="true">The <span
+            class="bigtitle__paren">(</span></span>
+        <span class="bigtitle__note" aria-hidden="true">
+          <span><span>Nine</span></span>
+          <span><span>projects,</span></span>
+          <span><span>newest</span></span>
+          <span><span>first</span></span>
+        </span>
+        <span class="bigtitle__side bigtitle__side--r" aria-hidden="true"><span class="bigtitle__paren">)</span>
+          Work</span>
+      </h2>
+
+      <div class="wrap projects">
+        <ol class="projects__list">
+          <li class="project" data-project data-reveal>
+            <div class="project__media">
+              <img src="src/webp/speech-coach.webp" alt="Speech Confidence Coach conversation screen" width="1600" height="1067"
+                style="--focus: 14%" loading="lazy" decoding="async" />
+            </div>
+            <span class="project__no">01</span>
+            <div class="project__body">
+              <h3 class="project__title">Speech Confidence Coach</h3>
+              <p class="project__desc">
+                A native speech-to-speech AI coach, built for WE (Telecom Egypt). It listens to how you speak, not
+                only what you say: blocks, repetitions and pacing are measured from the audio itself, next to a
+                grounded RAG path that can cite its sources. Runs offline on local models.
+              </p>
+              <ul class="tags" aria-label="Technologies">
+                <li>Python</li>
+                <li>FastAPI</li>
+                <li>Moshi S2S</li>
+                <li>Whisper</li>
+                <li>RAG</li>
+                <li>React</li>
+              </ul>
+              <a class="btn" href="https://github.com/Ali-Khamis45/we-s2s-finalproject" target="_blank"
+                rel="noopener" aria-label="View Speech Confidence Coach on GitHub">
+                <span class="btn__label">View on GitHub</span>
+                <span class="btn__circle"><svg class="icon"><use href="#i-arrow" /></svg></span>
+              </a>
+            </div>
+          </li>
+
+          <li class="project" data-project data-reveal>
+            <div class="project__media">
+              <img src="src/webp/study-os.webp" alt="AI Study OS learning roadmap screen" width="1440" height="900"
+                style="--focus: 58%" loading="lazy" decoding="async" />
+            </div>
+            <span class="project__no">02</span>
+            <div class="project__body">
+              <h3 class="project__title">AI Study OS &mdash; Mentor</h3>
+              <p class="project__desc">
+                A platform that makes studying easier: AI-generated learning roadmaps, an energy-aware daily planner,
+                a mentor chat, adaptive quizzes and analytics, all routed through one provider-agnostic AI pipeline
+                running on local models.
+              </p>
+              <ul class="tags" aria-label="Technologies">
+                <li>ASP.NET Core</li>
+                <li>Next.js</li>
+                <li>PostgreSQL</li>
+                <li>Ollama</li>
+                <li>Clean Architecture</li>
+              </ul>
+              <a class="btn" href="https://github.com/Ali-Khamis45/studyHelper" target="_blank" rel="noopener"
+                aria-label="View AI Study OS on GitHub">
+                <span class="btn__label">View on GitHub</span>
+                <span class="btn__circle"><svg class="icon"><use href="#i-arrow" /></svg></span>
+              </a>
+            </div>
+          </li>
+
+          <li class="project" data-project data-reveal>
+            <div class="project__media">
+              <img src="src/webp/coffee-shop.webp" alt="Coffee shop 3D cup customizer" width="800" height="500"
+                style="--focus: 22%" loading="lazy" decoding="async" />
+            </div>
+            <span class="project__no">03</span>
+            <div class="project__body">
+              <h3 class="project__title">Coffee Shop with a 3D Engine</h3>
+              <p class="project__desc">
+                A full-stack coffee shop with a live, draggable 3D cup you customize in real time and an LLM
+                concierge, on top of a real commerce backend: accounts, catalog, orders, inventory and test-mode
+                payments.
+              </p>
+              <ul class="tags" aria-label="Technologies">
+                <li>Next.js</li>
+                <li>React Three Fiber</li>
+                <li>ASP.NET Core</li>
+                <li>PostgreSQL</li>
+                <li>Stripe</li>
+              </ul>
+              <a class="btn" href="https://github.com/Ali-Khamis45/my-super-duper-project" target="_blank"
+                rel="noopener" aria-label="View Coffee Shop project on GitHub">
+                <span class="btn__label">View on GitHub</span>
+                <span class="btn__circle"><svg class="icon"><use href="#i-arrow" /></svg></span>
+              </a>
+            </div>
+          </li>
+
+          <li class="project" data-project data-reveal>
+            <div class="project__media">
+              <img src="src/webp/productivity-os.webp" alt="AI Productivity OS workspace screen" width="1600" height="756"
+                style="--focus: 36%" loading="lazy" decoding="async" />
+            </div>
+            <span class="project__no">04</span>
+            <div class="project__body">
+              <h3 class="project__title">AI Productivity OS</h3>
+              <p class="project__desc">
+                A to-do list built like an AI operating system: tasks, a monthly habit grid, streaks and achievements,
+                plus an AI workspace for capturing ideas, semantic search and goal coaching.
+              </p>
+              <ul class="tags" aria-label="Technologies">
+                <li>React</li>
+                <li>TypeScript</li>
+                <li>Tailwind CSS</li>
+                <li>Gemini</li>
+              </ul>
+              <a class="btn" href="https://github.com/Ali-Khamis45/to-do-list-app-" target="_blank" rel="noopener"
+                aria-label="View AI Productivity OS on GitHub">
+                <span class="btn__label">View on GitHub</span>
+                <span class="btn__circle"><svg class="icon"><use href="#i-arrow" /></svg></span>
+              </a>
+            </div>
+          </li>
+
+          <li class="project" data-project data-reveal>
+            <div class="project__media">
+              <img src="src/webp/outfit-planner.webp" alt="Outfit Planner fitting room with a 3D avatar" width="1440" height="900"
+                style="--focus: 50%" loading="lazy" decoding="async" />
+            </div>
+            <span class="project__no">05</span>
+            <div class="project__body">
+              <h3 class="project__title">Outfit Planner <span class="project__status">In progress</span></h3>
+              <p class="project__desc">
+                What I'm working on now: a website built on a 3D engine that helps you decide what to wear, starting
+                from a body avatar reconstructed from a single photo.
+              </p>
+              <ul class="tags" aria-label="Technologies">
+                <li>Python</li>
+                <li>SAM 3D Body</li>
+                <li>React Three Fiber</li>
+                <li>glTF</li>
+              </ul>
+              <a class="btn" href="https://github.com/Ali-Khamis45/outfitplanner" target="_blank" rel="noopener"
+                aria-label="View Outfit Planner on GitHub">
+                <span class="btn__label">View on GitHub</span>
+                <span class="btn__circle"><svg class="icon"><use href="#i-arrow" /></svg></span>
+              </a>
+            </div>
+          </li>
+
+          <li class="project" data-project data-reveal>
+            <div class="project__media">
+              <img src="src/webp/ai-credit-risk.webp" alt="Credit risk dashboard preview" width="640" height="640"
+                loading="lazy" decoding="async" />
+            </div>
+            <span class="project__no">06</span>
+            <div class="project__body">
+              <h3 class="project__title">AI Credit Risk &amp; Loan Default Prediction</h3>
+              <p class="project__desc">
+                A Machine Learning Credit Risk Prediction System achieving 93% accuracy, designed to support
+                data-driven financial decision-making.
+              </p>
+              <ul class="tags" aria-label="Technologies">
+                <li>Python</li>
+                <li>Scikit-learn</li>
+                <li>Pandas</li>
+                <li>Gradio</li>
+              </ul>
+              <a class="btn" href="https://github.com/Ali-Khamis45/seconedMlproject" target="_blank" rel="noopener"
+                aria-label="View AI Credit Risk project on GitHub">
+                <span class="btn__label">View on GitHub</span>
+                <span class="btn__circle"><svg class="icon"><use href="#i-arrow" /></svg></span>
+              </a>
+            </div>
+          </li>
+
+          <li class="project" data-project data-reveal>
+            <div class="project__media">
+              <img src="src/webp/pneumonia-detection.webp" alt="Pneumonia detection interface preview" width="640"
+                height="640" loading="lazy" decoding="async" />
+            </div>
+            <span class="project__no">07</span>
+            <div class="project__body">
+              <h3 class="project__title">Pneumonia Detection using Deep Learning</h3>
+              <p class="project__desc">
+                A medical AI interface for Pneumonia Detection using Deep Learning models, improving diagnostic
+                accuracy through automated image analysis.
+              </p>
+              <ul class="tags" aria-label="Technologies">
+                <li>TensorFlow</li>
+                <li>DenseNet121</li>
+                <li>EfficientNet</li>
+                <li>Swin Transformer</li>
+              </ul>
+              <span class="btn btn--disabled" aria-disabled="true">
+                <span class="btn__label">Private repo</span>
+              </span>
+            </div>
+          </li>
+
+          <li class="project" data-project data-reveal>
+            <div class="project__media">
+              <img src="src/webp/quran-app.webp" alt="Quran desktop app preview" width="512" height="512"
+                loading="lazy" decoding="async" />
+            </div>
+            <span class="project__no">08</span>
+            <div class="project__body">
+              <h3 class="project__title">Quran Desktop Application</h3>
+              <p class="project__desc">
+                A lightweight Python desktop app that shows Quran verses in Arabic and English, with a dark-themed GUI
+                and a background mode that sends periodic desktop notifications. Works offline too.
+              </p>
+              <ul class="tags" aria-label="Technologies">
+                <li>Python</li>
+                <li>Tkinter</li>
+                <li>REST API</li>
+              </ul>
+              <a class="btn" href="https://github.com/Ali-Khamis45/Quran-Reminder-App" target="_blank" rel="noopener"
+                aria-label="View Quran Desktop App on GitHub">
+                <span class="btn__label">View on GitHub</span>
+                <span class="btn__circle"><svg class="icon"><use href="#i-arrow" /></svg></span>
+              </a>
+            </div>
+          </li>
+
+          <li class="project" data-project data-reveal>
+            <div class="project__media">
+              <img src="src/webp/crud-system.webp" alt="Employee CRUD system preview" width="640" height="640"
+                loading="lazy" decoding="async" />
+            </div>
+            <span class="project__no">09</span>
+            <div class="project__body">
+              <h3 class="project__title">Employee CRUD System</h3>
+              <p class="project__desc">
+                A C# console application for managing employee records with full Create, Read, Update and Delete,
+                built to demonstrate core OOP: inheritance, abstraction and encapsulation.
+              </p>
+              <ul class="tags" aria-label="Technologies">
+                <li>C#</li>
+                <li>.NET</li>
+                <li>OOP</li>
+              </ul>
+              <a class="btn" href="https://github.com/Ali-Khamis45/Employee-CRUD-System-using-c-" target="_blank"
+                rel="noopener" aria-label="View Employee CRUD System on GitHub">
+                <span class="btn__label">View on GitHub</span>
+                <span class="btn__circle"><svg class="icon"><use href="#i-arrow" /></svg></span>
+              </a>
+            </div>
+          </li>
+        </ol>
+
+        <!-- desktop: one sticky frame that shows the project under the cursor -->
+        <div class="projects__preview" aria-hidden="true">
+          <div class="projects__frame" id="preview"></div>
         </div>
       </div>
     </section>
 
-    <section class="contact-section-container" id="contact">
-      <div class="contact-section-div">
-        <div class="section-heading" data-aos="fade-up">
-          <h2 class="section-heading-article" aria-label="Contact">
-            &#60;/Contact&#62;
+    <!-- story: a spotlight under the cursor swaps the letters for the illustration -->
+    <section class="story" id="story">
+      <div class="spot" id="spot">
+        <div class="spot__layer">
+          <h2 class="spot__title">
+            <span class="sr-only">The story of Ali</span>
+            <span class="spot__line spot__line--1" aria-hidden="true"><em>The</em> <span
+                class="caps">Story</span></span>
+            <span class="spot__line spot__line--2" aria-hidden="true"><em>of</em> <span class="caps">Ali</span></span>
           </h2>
-          <p class="sectionHeadingP"></p>
-        </div>
-        <div class="contact-box" data-aos="fade-up">
-          <div class="contact-intro">
-            <p class="contact-intro-heading">Let's build something together.</p>
-            <p class="contact-intro-text">
-              Open to internships, freelance work and collaborations in AI and full-stack development. Send a message
-              and I'll get back to you.
-            </p>
-            <div class="contact-email-row">
-              <a href="mailto:alikhamis.work@gmail.com" class="contact-email">alikhamis.work@gmail.com</a>
-              <button type="button" class="copy-email-btn" id="copy-email-btn" data-email="alikhamis.work@gmail.com">
-                Copy
-              </button>
-            </div>
+          <div class="spot__arch" id="spot-arch">
+            <span class="spot__glyph" aria-hidden="true">Ak</span>
+            <p class="spot__hint"><span class="spot__hint-hover">(hover to reveal illustration)</span></p>
           </div>
-          <form class="contact-form" id="contact-form" novalidate>
+        </div>
+
+        <div class="spot__layer spot__layer--gold" aria-hidden="true">
+          <div class="spot__title">
+            <span class="spot__line spot__line--1"><em>The</em> <span class="caps">Story</span></span>
+            <span class="spot__line spot__line--2"><em>of</em> <span class="caps">Ali</span></span>
+          </div>
+          <div class="spot__arch">
+            <img src="src/png/nav-avatar.png" alt="" width="480" height="480" loading="lazy" />
+          </div>
+        </div>
+      </div>
+
+      <div class="story__inner">
+        <span class="pill" data-reveal>From the developer</span>
+        <figure class="story__figure" data-reveal>
+          <blockquote>
+            “My work focuses on combining software engineering, machine learning, and practical problem-solving to
+            deliver real-world impactful systems.”
+          </blockquote>
+          <figcaption class="cite">
+            <span class="cite__photo"><img src="src/png/nav-avatar.png" alt="" width="480" height="480"
+                loading="lazy" /></span>
+            <span>
+              <span class="cite__name">Ali Khamis</span>
+              <span class="cite__role">Full-Stack Developer &amp; AI Engineer</span>
+            </span>
+          </figcaption>
+        </figure>
+
+        <div class="story__cols" data-reveal>
+          <p>
+            I have developed multiple end-to-end projects ranging from AI-powered prediction models to fully
+            functional desktop and application systems using Python and modern development practices. One of my key
+            projects includes a Machine Learning Credit Risk Prediction System achieving 93% accuracy, designed to
+            support data-driven financial decision-making.
+          </p>
+          <p>
+            In the field of Artificial Intelligence, I work with Deep Learning and Computer Vision models, including
+            medical image analysis projects such as pneumonia detection systems. I am experienced in data
+            preprocessing, model training, evaluation, and performance optimization.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- contact -->
+    <section class="contact" id="contact">
+      <h2 class="vartitle vartitle--cta" data-var data-reveal>Let's build<br />something together</h2>
+
+      <div class="panel contact__card" data-reveal>
+        <div class="contact__intro">
+          <span class="pill">Get in touch</span>
+          <p class="contact__text">
+            Open to internships, freelance work and collaborations in AI and full-stack development. Send a message
+            and I'll get back to you.
+          </p>
+          <div class="contact__email-row">
+            <a href="mailto:alikhamis.work@gmail.com" class="contact__email uline" id="contact-email">alikhamis.work@gmail.com</a>
+            <button type="button" class="chip" id="copy-email-btn" data-email="alikhamis.work@gmail.com">Copy</button>
+          </div>
+        </div>
+
+        <form class="contact__form" id="contact-form" novalidate>
+          <div class="field">
             <label for="contact-name">Name</label>
             <input type="text" id="contact-name" name="name" autocomplete="name" required />
-
+          </div>
+          <div class="field">
             <label for="contact-subject">Subject</label>
             <input type="text" id="contact-subject" name="subject" />
-
+          </div>
+          <div class="field">
             <label for="contact-message">Message</label>
             <textarea id="contact-message" name="message" rows="5" required></textarea>
-
-            <p class="contact-form-error" id="contact-form-error" role="alert"></p>
-            <button type="submit" class="letsTalkBtn">
-              <span class="letsTalkBtn-text">Send Message</span>
-              <span class="letsTalkBtn-BG"></span>
+          </div>
+          <p class="contact__error" id="contact-form-error" role="alert"></p>
+          <div class="contact__submit">
+            <button type="submit" class="btn btn--gold">
+              <span class="btn__label">Send message</span>
+              <span class="btn__circle"><svg class="icon"><use href="#i-arrow" /></svg></span>
             </button>
-            <p class="contact-form-note">Opens your email app with the message ready to send.</p>
-          </form>
-        </div>
+            <p class="contact__note">Opens your email app with the message ready to send.</p>
+          </div>
+        </form>
       </div>
     </section>
   </main>
-  <!-- main ends here -->
 
-  <footer id="footer">
-    <button id="backtotopbutton" onclick="scrolltoTopfunction()" aria-label="Back to top">
-      <span>&#8592;BACK TO TOP</span>
-    </button>
-    <div class="footer-background">
-      <div class="footer-blob"></div>
-    </div>
-    <div class="footer-foreground">
-      <div class="footercontainer">
-        <div class="two-words">
-          <article>
-            "Building Intelligent systems for the real world."
-          </article>
-        </div>
-        <div class="social-media-container">
-          <div class="getintouch-heading">
-            <article>GetinTouch();</article>
-          </div>
-          <div class="logos">
-            <a href="https://www.linkedin.com/in/ali-mohammed-khamis/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg
-                class="SocialHandle" viewBox="0 0 448 512">
-                <path
-                  d="M100.28 448H7.4V148.9h92.88zM53.79 108.1C24.09 108.1 0 83.5 0 53.8a53.79 53.79 0 0 1 107.58 0c0 29.7-24.1 54.3-53.79 54.3zM447.9 448h-92.68V302.4c0-34.7-.7-79.2-48.29-79.2-48.29 0-55.69 37.7-55.69 76.7V448h-92.78V148.9h89.08v40.8h1.3c12.4-23.5 42.69-48.3 87.88-48.3 94 0 111.28 61.9 111.28 142.3V448z" />
-              </svg></a>
+  <!-- footer: sits under the page and is uncovered by the last scroll -->
+  <footer class="footer" id="footer">
+    <span class="pill pill--outline">Thank you for visiting</span>
+    <p class="footer__mark" aria-hidden="true">Ali Khamis</p>
 
-            <a href="https://github.com/Ali-Khamis45" target="_blank" rel="noopener" aria-label="GitHub"><svg viewBox="0 0 496 512"
-                class="SocialHandle">
-                <path
-                  d="M165.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6zm-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3zm44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9zM244.8 8C106.1 8 0 113.3 0 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C428.2 457.8 496 362.9 496 252 496 113.3 383.5 8 244.8 8zM97.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1zm-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7zm32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1zm-11.4-14.7c-1.6 1-1.6 3.6 0 5.9 1.6 2.3 4.3 3.3 5.6 2.3 1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2z" />
-              </svg></a>
-
-            <a href="mailto:alikhamis.work@gmail.com" aria-label="Email"><svg id="GmailLogo"
-                viewBox="0 0 512 512">
-                <path
-                  d="M64 112c-8.8 0-16 7.2-16 16v22.1L220.5 291.7c20.7 17 50.4 17 71.1 0L464 150.1V128c0-8.8-7.2-16-16-16H64zM48 212.2V384c0 8.8 7.2 16 16 16H448c8.8 0 16-7.2 16-16V212.2L322 328.8c-38.4 31.5-93.7 31.5-132 0L48 212.2zM0 128C0 92.7 28.7 64 64 64H448c35.3 0 64 28.7 64 64V384c0 35.3-28.7 64-64 64H64c-35.3 0-64-28.7-64-64V128z" />
-              </svg></a>
-          </div>
-        </div>
-        <div class="footer-avatar-container">
-          <img src="src/webp/footer-avatar.webp" alt="" class="footer-avatar-img" id="footer-avatar" width="440"
-            height="619" loading="lazy" decoding="async" />
-          <div class="footer-avatar-face">
-            <div class="footer-avatar-eye footer-left-eye">
-              <div class="footer-pupil"></div>
-            </div>
-            <div class="footer-avatar-eye footer-right-eye">
-              <div class="footer-pupil"></div>
-            </div>
-          </div>
-        </div>
-        <div class="footer-bottom">
-          <article>
-            Built by Ali Khamis
-            &#169; 2026
-          </article>
-        </div>
+    <div class="footer__cols">
+      <div>
+        <h2 class="footer__head">Contact</h2>
+        <ul>
+          <li><a class="uline" href="mailto:alikhamis.work@gmail.com">alikhamis.work@gmail.com</a></li>
+          <li><a class="uline" href="https://www.linkedin.com/in/ali-mohammed-khamis/" target="_blank"
+              rel="noopener">LinkedIn</a></li>
+          <li><a class="uline" href="https://github.com/Ali-Khamis45" target="_blank" rel="noopener">GitHub
+              @Ali-Khamis45</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2 class="footer__head">Explore</h2>
+        <ul>
+          <li><a class="uline" href="#about">About</a></li>
+          <li><a class="uline" href="#skills">Skills</a></li>
+          <li><a class="uline" href="#work">Work</a></li>
+          <li><a class="uline" href="#story">Story</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2 class="footer__head">More</h2>
+        <ul>
+          <li><a class="uline" href="src/pdf/Ali-Khamis-Resume.pdf" download="Ali-Khamis-Resume.pdf">Download CV</a>
+          </li>
+          <li><a class="uline" href="https://github.com/Ali-Khamis45/myPort" target="_blank" rel="noopener">Source
+              code</a></li>
+          <li><a class="uline" href="#top">Back to top</a></li>
+        </ul>
       </div>
     </div>
-  </footer>
-  <!-- footer ends here -->
 
-  <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
-  <script>
-    AOS.init({
-      disable: () => window.matchMedia("(prefers-reduced-motion: reduce)").matches,
-    });
-  </script>
+    <div class="footer__bottom">
+      <span>Built by Ali Khamis &#169; 2026</span>
+      <span>Building intelligent systems for the real world.</span>
+    </div>
+  </footer>
+
+  <!-- scroll progress, doubles as back to top -->
+  <a class="progress" id="progress" href="#top" aria-label="Back to top">
+    <svg viewBox="0 0 44 44" aria-hidden="true">
+      <circle class="progress__track" cx="22" cy="22" r="20" />
+      <circle class="progress__bar" cx="22" cy="22" r="20" pathLength="100" />
+    </svg>
+    <svg class="icon icon--up" aria-hidden="true"><use href="#i-arrow" /></svg>
+  </a>
+
   <script src="main.js"></script>
 </body>
 
