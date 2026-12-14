@@ -351,7 +351,7 @@
     statementInner.style.transform = reduceMotion ? "" : "translateY(" + (easeInOut(p) * 100).toFixed(2) + "%)";
   });
 
-  /* ---------- about: portrait drifts inside its arch ---------- */
+  /* ---------- about: portrait eases out of a slight zoom inside its arch ---------- */
 
   const introArch = $(".intro__arch");
   scene(

@@ -781,9 +781,8 @@ main {
   padding-bottom: 25px;
 }
 
-/* kept to four columns: the source photo is small and softens when shown larger */
 .intro__arch {
-  grid-column: 8 / 12;
+  grid-column: 7 / 12;
   grid-row: 1;
   aspect-ratio: 4 / 5;
   border-radius: 999px 999px 0 0;
@@ -795,9 +794,10 @@ main {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  scale: 1.16;
-  translate: 0 calc(var(--par, 0) * 1%);
-  will-change: translate;
+  /* eases out of a slight zoom as it scrolls by, pinned to the top edge so the head stays in frame */
+  transform-origin: 50% 0;
+  scale: calc(1.08 + var(--par, 0) * 0.01);
+  will-change: scale;
 }
 
 .lead {
