@@ -10,7 +10,7 @@ This portfolio serves as a central hub for my professional work, featuring:
 
 - **Intelligent Systems**: Showcasing Machine Learning and Deep Learning projects.
 - **Full-Stack Development**: Highlighting scalable web and desktop applications.
-- **Editorial Design**: A warm, type-led layout with a display serif, a golden accent and rounded panels.
+- **Editorial Design**: A type-led layout with a display serif, teal and blue accents on grey, and rounded panels.
 - **Scroll-driven scenes**: The page is choreographed by the scroll position, from the name flipping in over a turning network globe to arches that open onto each section.
 
 ## 🛠️ Tech Stack
@@ -23,10 +23,10 @@ This portfolio serves as a central hub for my professional work, featuring:
 
 - **Intro**: An arch that opens into a full-screen hero.
 - **Hero**: The name flips in letter by letter as you scroll, over a globe of connected nodes with signals running along its edges.
-- **Arch reveals and a circle wipe**: Sections open through an arch that widens to fill the window; a golden disc grows to cover the screen before the tech stack.
+- **Arch reveals and a circle wipe**: Sections open through an arch that widens to fill the window; a teal disc grows to cover the screen before the tech stack.
 - **Code scene**: A pinned editor window types a short Python class as you scroll.
 - **Project Showcase**: A numbered index of nine projects with descriptions, technology tags and GitHub links. On wide screens one sticky arch previews the project under the cursor.
-- **Spotlight**: In the story section a circle follows the cursor and shows a golden copy of the section with the illustration.
+- **Spotlight**: In the story section a circle follows the cursor and shows a teal copy of the section with the illustration.
 - **Variable type**: The large titles get heavier letter by letter near the cursor, using the font's weight axis.
 - **Contact**: A form that hands the message to the visitor's email app, plus copy-to-clipboard for the address.
 - **Responsive**: One layout from phones to large displays; the header folds into a pill menu on small screens.

@@ -1,19 +1,22 @@
 /* ==========================================================================
    Ali Khamis — portfolio
-   Warm editorial layout: display serif, golden accent, rounded panels.
+   Editorial layout: display serif, teal and blue accents on grey, rounded panels.
    Most of the movement is driven from main.js by scroll position.
    ========================================================================== */
 
 :root {
-  --beige: #ede6da;
-  --beige-light: #f6f1e7;
-  --gold: #ffaf37;
-  --gold-text: #ec8f00; /* deeper gold, for type that sits on beige */
-  --ink: #563e3b;
-  --ink-soft: rgba(86, 62, 59, 0.6);
-  --foot: #2a1f1d;
-  --night: #3b2926;
-  --line: #c1b9a4;
+  /* palette: graphite, stormy teal, white, alabaster grey, yale blue */
+  --bg: #d9d9d9; /* alabaster grey: the page */
+  --panel: #ffffff; /* white: panels, buttons */
+  --accent: #3c6e71; /* stormy teal */
+  --accent-text: #3c6e71; /* teal as type, large sizes only */
+  --accent-light: #9cc7ca; /* teal tint, for accents on dark backgrounds */
+  --on-accent: #ffffff; /* text and icons that sit on teal or blue */
+  --ink: #353535; /* graphite */
+  --ink-soft: rgba(53, 53, 53, 0.78);
+  --deep: #284b63; /* yale blue: footer, gradients */
+  --night: #353535; /* graphite: hero and code scene */
+  --line: #bcbcbc;
   --white: #fff;
 
   --serif: "Fraunces", "Iowan Old Style", Georgia, "Times New Roman", serif;
@@ -54,7 +57,7 @@ html.is-loading {
 
 body {
   margin: 0;
-  background: var(--foot);
+  background: var(--deep);
   color: var(--ink);
   font-family: var(--sans);
   font-size: 1rem;
@@ -117,8 +120,8 @@ em {
 }
 
 ::selection {
-  background: var(--gold);
-  color: var(--ink);
+  background: var(--accent);
+  color: var(--on-accent);
 }
 
 .sr-only {
@@ -224,16 +227,17 @@ em {
   width: 40px;
   height: 40px;
   border-radius: 50%;
-  background: var(--gold);
+  background: var(--accent);
   color: var(--white);
   overflow: hidden;
 }
 
-.btn--gold {
-  background: var(--gold);
+.btn--accent {
+  background: var(--accent);
+  color: var(--on-accent);
 }
 
-.btn--gold .btn__circle,
+.btn--accent .btn__circle,
 .btn--ink .btn__circle {
   background: var(--ink);
 }
@@ -278,10 +282,10 @@ em {
 .pill {
   display: inline-flex;
   padding: 1px 12px 0;
-  border: 2px solid var(--gold);
+  border: 2px solid var(--accent);
   border-radius: 999px;
-  background: var(--gold);
-  color: var(--ink);
+  background: var(--accent);
+  color: var(--on-accent);
   font-size: 0.8125rem;
   font-weight: 700;
   line-height: 2;
@@ -291,12 +295,13 @@ em {
 }
 
 .pill--outline {
+  border-color: var(--accent-light);
   background: transparent;
-  color: var(--gold);
+  color: var(--accent-light);
 }
 
 .panel {
-  background: var(--beige-light);
+  background: var(--panel);
   border-radius: var(--radius);
   padding: clamp(40px, 7vw, 110px) clamp(22px, 6.2vw, 90px);
 }
@@ -315,7 +320,7 @@ em {
   position: fixed;
   inset: 0;
   z-index: 100;
-  background: var(--beige);
+  background: var(--bg);
   color: var(--ink);
   transition: opacity 0.45s linear, visibility 0s linear 0.45s;
 }
@@ -323,7 +328,7 @@ em {
 .loader__arch {
   position: absolute;
   inset: 0;
-  background: var(--gold);
+  background: var(--accent);
   clip-path: inset(
     calc(50% - var(--ah) / 2 - var(--lift)) calc(50% - var(--aw) / 2) calc(50% - var(--ah) / 2 + var(--lift))
       calc(50% - var(--aw) / 2) round calc(var(--aw) / 2) calc(var(--aw) / 2) 0 0
@@ -400,7 +405,7 @@ em {
 }
 
 .site-header.is-on-dark {
-  color: var(--beige);
+  color: var(--bg);
 }
 
 .wordmark {
@@ -498,7 +503,7 @@ em {
 main {
   position: relative;
   z-index: 2;
-  background: var(--beige);
+  background: var(--bg);
   border-radius: 0 0 var(--radius-lg) var(--radius-lg);
 }
 
@@ -531,7 +536,7 @@ main {
 .hero {
   position: relative;
   background: var(--night);
-  color: var(--beige);
+  color: var(--panel);
 }
 
 /* a tall track: the stage stays pinned while the scroll plays the intro */
@@ -548,7 +553,7 @@ main {
   height: 100svh;
   min-height: 520px;
   overflow: hidden;
-  background: radial-gradient(120% 90% at 50% 110%, #6b4a33 0, var(--night) 62%);
+  background: radial-gradient(120% 90% at 50% 110%, #36595c 0, var(--night) 62%);
 }
 
 .js .hero__stage {
@@ -633,8 +638,8 @@ main {
   width: 40px;
   height: 40px;
   border-radius: 50%;
-  background: var(--gold);
-  color: var(--ink);
+  background: var(--accent);
+  color: var(--on-accent);
   overflow: hidden;
 }
 
@@ -678,7 +683,8 @@ main {
 .statement {
   position: relative;
   padding: var(--section) 20px clamp(60px, 9vw, 130px);
-  background: linear-gradient(180deg, #f1ecdf 2.6%, var(--gold) 100%);
+  background: linear-gradient(180deg, var(--accent) 2.6%, var(--deep) 100%);
+  color: var(--on-accent);
   text-align: center;
 }
 
@@ -724,7 +730,7 @@ main {
 .statement sup.star {
   top: 0.1em;
   font-style: normal;
-  color: var(--ink);
+  color: inherit;
 }
 
 .statement__note {
@@ -744,7 +750,7 @@ main {
 .intro {
   position: relative;
   padding-bottom: clamp(50px, 7vw, 100px);
-  background: var(--beige);
+  background: var(--bg);
 }
 
 .js .intro {
@@ -782,7 +788,7 @@ main {
   aspect-ratio: 4 / 5;
   border-radius: 999px 999px 0 0;
   overflow: hidden;
-  background: var(--gold);
+  background: var(--accent);
 }
 
 .intro__arch img {
@@ -817,7 +823,7 @@ main {
   align-items: center;
   justify-content: center;
   margin-top: clamp(60px, 9vw, 130px);
-  color: var(--gold-text);
+  color: var(--accent-text);
   font-family: var(--serif);
   font-weight: 300;
   font-size: clamp(3.5rem, 11.4vw, 12rem);
@@ -896,7 +902,7 @@ main {
   width: max(100vw, 100vh);
   aspect-ratio: 1;
   border-radius: 50%;
-  background: linear-gradient(180deg, var(--gold) 2.6%, #f1ecdf 100%);
+  background: linear-gradient(180deg, var(--accent) 2.6%, var(--deep) 100%);
   translate: -50% -50%;
   scale: var(--s, 0.025);
   opacity: var(--o, 0);
@@ -939,7 +945,7 @@ main {
 
 .stack__label span {
   display: block;
-  color: var(--gold-text);
+  color: var(--accent-text);
   font-family: var(--serif);
   font-style: italic;
   font-weight: 400;
@@ -1019,7 +1025,7 @@ main {
 
   .stack__item:hover {
     translate: 14px 0;
-    color: var(--gold-text);
+    color: var(--accent-text);
   }
 
   .stack__item:hover .stack__logo {
@@ -1078,8 +1084,8 @@ main {
 
 .code {
   position: relative;
-  background: var(--foot);
-  color: var(--beige-light);
+  background: var(--night);
+  color: var(--panel);
 }
 
 .js .code {
@@ -1095,7 +1101,7 @@ main {
   min-height: 100vh;
   min-height: 100svh;
   padding: 96px var(--gutter) 40px;
-  background: radial-gradient(90% 70% at 50% 100%, #4a3226 0, var(--foot) 70%);
+  background: radial-gradient(90% 70% at 50% 100%, var(--deep) 0, var(--night) 70%);
 }
 
 .js .code__stage {
@@ -1107,9 +1113,9 @@ main {
 
 .code__window {
   width: min(100%, 1040px);
-  border: 1px solid rgba(246, 241, 231, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.14);
   border-radius: clamp(16px, 2.4vw, 30px);
-  background: #1e1513;
+  background: #242424;
   box-shadow: 0 50px 100px -40px rgba(0, 0, 0, 0.8);
   overflow: hidden;
 }
@@ -1119,8 +1125,8 @@ main {
   align-items: center;
   gap: 14px;
   padding: 13px 18px;
-  border-bottom: 1px solid rgba(246, 241, 231, 0.1);
-  color: rgba(246, 241, 231, 0.55);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  color: rgba(255, 255, 255, 0.55);
   font-family: var(--mono);
   font-size: 0.75rem;
   line-height: 1;
@@ -1135,16 +1141,16 @@ main {
   width: 10px;
   height: 10px;
   border-radius: 50%;
-  background: rgba(246, 241, 231, 0.2);
+  background: rgba(255, 255, 255, 0.2);
 }
 
 .code__dots i:first-child {
-  background: var(--gold);
+  background: var(--accent-light);
 }
 
 .code__pct {
   margin-left: auto;
-  color: var(--gold);
+  color: var(--accent-light);
 }
 
 .code__pre {
@@ -1167,15 +1173,15 @@ main {
 }
 
 .tok-k {
-  color: var(--gold);
+  color: var(--accent-light);
 }
 
 .tok-s {
-  color: #f3d9a4;
+  color: #a9c8dc;
 }
 
 .tok-c {
-  color: rgba(246, 241, 231, 0.45);
+  color: rgba(255, 255, 255, 0.45);
   font-style: italic;
 }
 
@@ -1188,7 +1194,7 @@ main {
   width: 0.55em;
   height: 1.15em;
   margin: 0 -0.55em -0.2em 0;
-  background: var(--gold);
+  background: var(--accent-light);
   animation: blink 1s steps(1) infinite;
 }
 
@@ -1203,7 +1209,7 @@ main {
 .work {
   position: relative;
   padding: clamp(90px, 12vw, 170px) 0 0;
-  background: var(--beige);
+  background: var(--bg);
 }
 
 .js .work {
@@ -1259,7 +1265,7 @@ main {
 
 .project__no {
   padding-top: 0.5em;
-  color: var(--gold-text);
+  color: var(--deep);
   font-family: var(--serif);
   font-style: italic;
   font-size: 1.25rem;
@@ -1278,7 +1284,7 @@ main {
 
 .project.is-active .project__title {
   translate: 12px 0;
-  color: var(--gold-text);
+  color: var(--accent-text);
 }
 
 .project__status {
@@ -1286,8 +1292,8 @@ main {
   margin-left: 0.4em;
   padding: 0 10px;
   border-radius: 999px;
-  background: var(--gold);
-  color: var(--ink);
+  background: var(--accent);
+  color: var(--on-accent);
   font-family: var(--sans);
   font-size: 0.6875rem;
   font-weight: 700;
@@ -1342,7 +1348,7 @@ html:not(.js) .projects__preview {
   margin-inline: auto;
   border-radius: 999px 999px 0 0;
   overflow: hidden;
-  background: var(--beige-light);
+  background: var(--panel);
 }
 
 .projects__layer {
@@ -1372,7 +1378,7 @@ html:not(.js) .projects__preview {
   padding-bottom: var(--section);
 }
 
-/* two stacked copies: the golden one is only visible through a circle that
+/* two stacked copies: the teal one is only visible through a circle that
    follows the cursor */
 .spot {
   --sr: clamp(120px, 17.4vw, 250px);
@@ -1385,15 +1391,15 @@ html:not(.js) .projects__preview {
   flex-direction: column;
   align-items: center;
   padding: var(--section) 0 clamp(70px, 11vw, 170px);
-  color: var(--gold-text);
+  color: var(--accent-text);
 }
 
-.spot__layer--gold {
+.spot__layer--accent {
   position: absolute;
   z-index: 4;
   inset: 0;
-  background: var(--gold);
-  color: var(--beige-light);
+  background: var(--accent);
+  color: var(--panel);
   pointer-events: none;
   clip-path: circle(calc(var(--sr) * var(--sp, 0)) at var(--sx, 50%) var(--sy, 50%));
   will-change: clip-path;
@@ -1436,14 +1442,14 @@ html:not(.js) .projects__preview {
   margin-top: clamp(-100px, -6vw, -24px);
   border: 1px solid currentColor;
   border-radius: 999px 999px 0 0;
-  background: var(--beige);
+  background: var(--bg);
   color: var(--ink);
   overflow: hidden;
 }
 
-.spot__layer--gold .spot__arch {
-  border-color: var(--beige-light);
-  background: var(--beige-light);
+.spot__layer--accent .spot__arch {
+  border-color: var(--panel);
+  background: var(--panel);
 }
 
 .spot__arch img {
@@ -1510,7 +1516,7 @@ html:not(.js) .projects__preview {
   aspect-ratio: 1;
   border-radius: 50%;
   overflow: hidden;
-  background: var(--gold);
+  background: var(--accent);
 }
 
 .cite__photo img {
@@ -1588,7 +1594,7 @@ html:not(.js) .projects__preview {
 .chip {
   padding: 0 14px;
   border-radius: 999px;
-  background: var(--white);
+  background: var(--bg);
   font-size: 0.75rem;
   font-weight: 700;
   line-height: 2.2;
@@ -1597,7 +1603,8 @@ html:not(.js) .projects__preview {
 }
 
 .chip:hover {
-  background: var(--gold);
+  background: var(--accent);
+  color: var(--on-accent);
 }
 
 .contact__form {
@@ -1621,9 +1628,10 @@ html:not(.js) .projects__preview {
 .field textarea {
   width: 100%;
   padding: 12px 20px;
-  border: 1px solid transparent;
+  border: 1px solid var(--line);
   border-radius: 22px;
-  background: var(--white);
+  /* a tint of the page grey, so fields show on the white panel */
+  background: #f0f0f0;
   outline: 0;
   transition: border-color 0.25s linear, box-shadow 0.25s linear;
 }
@@ -1635,8 +1643,8 @@ html:not(.js) .projects__preview {
 
 .field input:focus,
 .field textarea:focus {
-  border-color: var(--gold-text);
-  box-shadow: 0 0 0 3px rgba(255, 175, 55, 0.35);
+  border-color: var(--accent-text);
+  box-shadow: 0 0 0 3px rgba(60, 110, 113, 0.35);
 }
 
 .contact__error {
@@ -1671,8 +1679,8 @@ html:not(.js) .projects__preview {
   bottom: 0;
   z-index: 1;
   padding: clamp(40px, 7vw, 100px) 0 28px;
-  background: var(--foot);
-  color: var(--beige-light);
+  background: var(--deep);
+  color: var(--panel);
   text-align: center;
   overflow: hidden;
 }
@@ -1686,7 +1694,7 @@ html:not(.js) .projects__preview {
   --opsz: 120;
   --wonk: 1;
   margin-top: 0.12em;
-  color: var(--beige);
+  color: var(--bg);
   font-family: var(--serif);
   font-style: italic;
   font-weight: 300;
@@ -1708,7 +1716,7 @@ html:not(.js) .projects__preview {
 .footer__head {
   padding-bottom: 3px;
   border-bottom: 1px solid currentColor;
-  color: var(--gold);
+  color: var(--accent-light);
   font-size: 0.8125rem;
   font-weight: 400;
   line-height: 2;
@@ -1746,7 +1754,7 @@ html:not(.js) .projects__preview {
   gap: 6px 20px;
   width: min(100% - 40px, 1120px);
   margin: clamp(40px, 6vw, 80px) auto 0;
-  color: rgba(246, 241, 231, 0.6);
+  color: rgba(255, 255, 255, 0.6);
   font-size: 0.8125rem;
 }
 
@@ -1788,12 +1796,12 @@ html:not(.js) .projects__preview {
 }
 
 .progress__track {
-  stroke: rgba(86, 62, 59, 0.12);
+  stroke: rgba(53, 53, 53, 0.12);
   stroke-width: 2;
 }
 
 .progress__bar {
-  stroke: var(--gold);
+  stroke: var(--accent);
   stroke-width: 2.5;
   stroke-linecap: round;
   stroke-dasharray: 100;
@@ -1833,7 +1841,7 @@ html:not(.js) .projects__preview {
     border-radius: 25px;
     background: var(--white);
     overflow: hidden;
-    box-shadow: 0 10px 30px -18px rgba(86, 62, 59, 0.5);
+    box-shadow: 0 10px 30px -18px rgba(53, 53, 53, 0.5);
   }
 
   .nav__toggle {
@@ -1847,7 +1855,7 @@ html:not(.js) .projects__preview {
     width: 40px;
     height: 40px;
     border-radius: 50%;
-    background: var(--gold);
+    background: var(--accent);
   }
 
   .nav__toggle span {
@@ -1914,7 +1922,7 @@ html:not(.js) .projects__preview {
   .nav__link.is-active {
     padding-left: 0;
     font-style: italic;
-    color: var(--gold-text);
+    color: var(--accent-text);
   }
 
   .nav__cta {

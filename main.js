@@ -137,24 +137,24 @@
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       ctx.clearRect(0, 0, width, height);
 
-      // the body: a soft, warm sphere
+      // the body: a soft, glowing sphere
       const halo = ctx.createRadialGradient(cx, cy, radius * 0.96, cx, cy, radius * 1.14);
-      halo.addColorStop(0, "rgba(255, 175, 55, " + (0.16 + 0.14 * lift).toFixed(3) + ")");
-      halo.addColorStop(1, "rgba(255, 175, 55, 0)");
+      halo.addColorStop(0, "rgba(86, 150, 154, " + (0.2 + 0.16 * lift).toFixed(3) + ")");
+      halo.addColorStop(1, "rgba(86, 150, 154, 0)");
       ctx.fillStyle = halo;
       ctx.beginPath();
       ctx.arc(cx, cy, radius * 1.14, 0, Math.PI * 2);
       ctx.fill();
 
       const body = ctx.createRadialGradient(cx, cy - radius * 0.66, radius * 0.04, cx, cy, radius);
-      body.addColorStop(0, "rgba(255, 196, 104, " + (0.34 + 0.26 * lift).toFixed(3) + ")");
-      body.addColorStop(0.45, "rgba(255, 175, 55, 0.2)");
-      body.addColorStop(1, "rgba(255, 175, 55, 0.07)");
+      body.addColorStop(0, "rgba(140, 196, 200, " + (0.34 + 0.26 * lift).toFixed(3) + ")");
+      body.addColorStop(0.45, "rgba(60, 110, 113, 0.34)");
+      body.addColorStop(1, "rgba(40, 75, 99, 0.3)");
       ctx.fillStyle = body;
       ctx.beginPath();
       ctx.arc(cx, cy, radius, 0, Math.PI * 2);
       ctx.fill();
-      ctx.strokeStyle = "rgba(255, 208, 136, 0.5)";
+      ctx.strokeStyle = "rgba(170, 212, 215, 0.5)";
       ctx.lineWidth = 1.2;
       ctx.stroke();
 
@@ -164,7 +164,7 @@
       const energy = 0.55 + 0.45 * lift;
       ctx.lineWidth = 1;
       for (let band = 0; band < 3; band++) {
-        ctx.strokeStyle = "rgba(255, 200, 118, " + ((0.1 + band * 0.13) * energy).toFixed(3) + ")";
+        ctx.strokeStyle = "rgba(178, 218, 221, " + ((0.1 + band * 0.13) * energy).toFixed(3) + ")";
         ctx.beginPath();
         for (let e = 0; e < edges.length; e++) {
           const a = projected[edges[e][0]];
@@ -178,7 +178,7 @@
       }
 
       // nodes
-      ctx.fillStyle = "rgba(255, 222, 168, 0.9)";
+      ctx.fillStyle = "rgba(226, 240, 241, 0.9)";
       ctx.beginPath();
       for (let i = 0; i < COUNT; i++) {
         const pt = projected[i];
@@ -208,11 +208,11 @@
         if (!visible(a) || !visible(b)) continue;
         const x = a[0] + (b[0] - a[0]) * s.t;
         const y = a[1] + (b[1] - a[1]) * s.t;
-        ctx.fillStyle = "rgba(255, 245, 214, 0.22)";
+        ctx.fillStyle = "rgba(255, 255, 255, 0.22)";
         ctx.beginPath();
         ctx.arc(x, y, 7, 0, Math.PI * 2);
         ctx.fill();
-        ctx.fillStyle = "#fff6dc";
+        ctx.fillStyle = "#ffffff";
         ctx.beginPath();
         ctx.arc(x, y, 2.2, 0, Math.PI * 2);
         ctx.fill();
@@ -225,11 +225,11 @@
         const pt = projected[i];
         if (!visible(pt) || pt[2] < 0.2) return;
         const alpha = clamp((pt[2] - 0.2) * 2.2) * (0.45 + 0.4 * lift);
-        ctx.strokeStyle = "rgba(255, 222, 168, " + alpha.toFixed(3) + ")";
+        ctx.strokeStyle = "rgba(226, 240, 241, " + alpha.toFixed(3) + ")";
         ctx.beginPath();
         ctx.arc(pt[0], pt[1], 6, 0, Math.PI * 2);
         ctx.stroke();
-        ctx.fillStyle = "rgba(246, 241, 231, " + alpha.toFixed(3) + ")";
+        ctx.fillStyle = "rgba(255, 255, 255, " + alpha.toFixed(3) + ")";
         ctx.fillText(name, pt[0] + 12, pt[1]);
       });
     };
@@ -488,7 +488,7 @@
   );
 
   /* ==========================================================================
-     Spotlight: the golden copy of the story shows through a circle that
+     Spotlight: the teal copy of the story shows through a circle that
      follows the cursor. On touch screens it drifts on its own.
      ========================================================================== */
 
